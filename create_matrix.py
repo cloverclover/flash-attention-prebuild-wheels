@@ -310,7 +310,9 @@ LINUX_ROCM_MATRIX = {
 
 WINDOWS_MATRIX = {
     "flash-attn-version": [
-        "2.8.3",
+        # Pin the upstream main commit that reports version 2.8.4 (no v2.8.4
+        # release tag exists); the wheel gets a git4a948e9 local-version suffix.
+        FA2_ROCM_COMMIT,
     ],
     "python-version": [
         "3.13",
