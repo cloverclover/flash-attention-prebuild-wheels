@@ -277,8 +277,11 @@ function Patch-Fa2SetupMsvcConformance {
     # via _CL_ instead would reach nvcc-spawned cl.exe and crash cudafe++
     # (0xC0000409). patches/fa3/setup_windows.py carries the same cxx flags
     # for FA3 directly.
+    # _USE_MATH_DEFINES makes MSVC expose M_LOG2E (used by softmax.h in the
+    # 2.8.4/main sources) from <math.h>; without it the .cu host pass fails with
+    # "identifier M_LOG2E is undefined". Linux does not need this.
     $old = '["-O2", "/std:c++17", "/Zc:__cplusplus"]'
-    $new = '["-O2", "/permissive-", "/std:c++20", "/Zc:__cplusplus"]'
+    $new = '["-O2", "/permissive-", "/std:c++20", "/Zc:__cplusplus", "-D_USE_MATH_DEFINES"]'
     $content = Get-Content -Raw $SetupPath
     if (-not $content.Contains($old)) {
         Write-Error "Windows cxx flag list not found in ${SetupPath}; upstream setup.py may have changed"
@@ -295,9 +298,9 @@ function Patch-Fa2SetupMsvcConformance {
         Write-Error "nvcc_flags std entry not found in ${SetupPath}; upstream setup.py may have changed"
         exit 1
     }
-    $content = [regex]::Replace($content, $nvccPattern, '$1"-std=c++20",')
+    $content = [regex]::Replace($content, $nvccPattern, '$1"-std=c++20", "-D_USE_MATH_DEFINES",')
     Set-Content -Path $SetupPath -Value $content -NoNewline
-    Write-Host "Patched Windows cxx flags to /permissive- /std:c++20 and nvcc std to c++20 in $SetupPath"
+    Write-Host "Patched Windows cxx flags to /permissive- /std:c++20 +_USE_MATH_DEFINES and nvcc std to c++20 +_USE_MATH_DEFINES in $SetupPath"
 }
 
 Write-Host "Building Flash Attention with parameters:"
