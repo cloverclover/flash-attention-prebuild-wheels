@@ -1,5 +1,16 @@
 ## History
 
+### v1.8.2
+
+[Release](https://github.com/cloverclover/flash-attention-prebuild-wheels/releases/tag/v1.8.2)
+
+#### Windows x86_64
+
+| Flash-Attention | Python | PyTorch | CUDA / ROCm |
+| --- | --- | --- | --- |
+| 2.8.4 | 3.13 | 2.14 | 13.0 |
+
+
 ### v1.9.0
 
 [Release](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/tag/v1.9.0)

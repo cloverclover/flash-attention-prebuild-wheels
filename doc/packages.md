@@ -61,6 +61,7 @@
   - [Flash-Attention 2.6.3](#flash-attention-263)
 - [Windows x86_64](#windows-x86_64)
   - [Flash-Attention 3.0.0](#flash-attention-300)
+  - [Flash-Attention 2.8.4](#flash-attention-284)
   - [Flash-Attention 2.8.3](#flash-attention-283)
   - [Flash-Attention 2.8.2](#flash-attention-282)
   - [Flash-Attention 2.7.4.post1](#flash-attention-274post1)
@@ -2884,6 +2885,17 @@
 | 3.9+ (abi3) | 2.16 | 13.2 | [Download1(v1.8.0)](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn_3-3.0.0+cu132torch2.16gite2743ab-cp39-abi3-win_amd64.whl) |
 | 3.9+ (abi3) | 2.16 | 13.4 | [Download1(v1.8.0)](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn_3-3.0.0+cu134torch2.16gite2743ab-cp39-abi3-win_amd64.whl) |
 | 3.9+ (abi3) | 2.16 | 13.5 | [Download1(v1.8.0)](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v1.8.0/flash_attn_3-3.0.0+cu135torch2.16gite2743ab-cp39-abi3-win_amd64.whl) |
+
+</details>
+
+### Flash-Attention 2.8.4
+
+<details>
+<summary>Packages for Flash-Attention 2.8.4</summary>
+
+| Python | PyTorch | CUDA / ROCm | package |
+| ------ | ------- | ----------- | ------- |
+| 3.13 | 2.14 | 13.0 | [Download1(v1.8.2)](https://github.com/cloverclover/flash-attention-prebuild-wheels/releases/download/v1.8.2/flash_attn-2.8.4+cu130torch2.14git4a948e9-cp313-cp313-win_amd64.whl) |
 
 </details>
 
